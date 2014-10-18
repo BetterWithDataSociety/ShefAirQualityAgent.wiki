@@ -13,17 +13,17 @@ Welcome to the ShefAirQualityAgent wiki!
 
 ## List all sensors
 
-  select ?sensor where {
-    ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>
-  }
-  ORDER BY DESC(?sensor)
+    select ?sensor where {
+        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>
+    }
+    ORDER BY DESC(?sensor)
 
 ## All properties of all sensors
-  select ?sensor ?p ?o where {
-    ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
-    ?sensor ?p ?o
-  }
-  ORDER BY DESC(?sensor) DESC(?p)
+    select ?sensor ?p ?o where {
+        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
+        ?sensor ?p ?o
+    }
+    ORDER BY DESC(?sensor) DESC(?p)
 
 
     select ?sensor ?measures ?measuredesc where {
