@@ -25,6 +25,17 @@ Welcome to the ShefAirQualityAgent wiki!
     }
     ORDER BY DESC(?sensor) DESC(?p)
 
+## List all scc sensors, id, and highest timestamp
+    select ?sensor ?maxTimestamp ?sensorId ?lat ?long ?lastCheck where {
+        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
+        ?sensor <uri://opensheffield.org/properties#maxTimestamp> ?maxTimestamp .
+        ?sensor <uri://opensheffield.org/properties#sensorId> ?sensorId .
+        ?sensor <uri://opensheffield.org/properties#sensorPlatform> "scc_air_quality" .
+        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?long .
+        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+        ?sensor <uri://opensheffield.org/properties#lastCheck> ?lastCheck .
+    }
+    ORDER BY DESC(?sensor)
 
     select ?sensor ?measures ?measuredesc where {
       ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> ?measures .
