@@ -1,6 +1,10 @@
-
 Info on how to do this here::
 http://data-gov.tw.rpi.edu/wiki/How_to_render_SPARQL_results_using_Google_Visualization_API
+
+and here
+
+http://www.revelytix.com/?q=content/using-google-visualizations-display-sparql-results-0
+
 
 This URL [Which relies on XSLT Transforms being enabled in Virt] gets data in a form easily consumable by google visualisation API
 
