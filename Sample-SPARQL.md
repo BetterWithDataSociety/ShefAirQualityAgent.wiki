@@ -32,16 +32,19 @@ Welcome to the ShefAirQualityAgent wiki!
 
 [Sensors and what they measure] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fmeasures+where+%7B%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Fmeasures+.%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A%7D%0D%0Aorder+by+DESC%28%3Fsensor%29+DESC%28%3Fmeasures%29&format=text%2Fhtml&timeout=0&debug=on)
 
+[Sensors, what they measure and location](http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3FmaxTimestamp+%3FsensorId+%3Flat+%3Flong+%3FlastCheck+where+%7B%0D%0A++++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23maxTimestamp%3E+%3FmaxTimestamp+.%0D%0A++++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensorId%3E+%3FsensorId+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23onPlatform%3E+%22scc_air_quality%22+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23long%3E+%3Flong+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23lat%3E+%3Flat+.%0D%0A++++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23lastCheck%3E+%3FlastCheck+.%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29%0D%0A%0D%0A&format=text%2Fhtml&timeout=0&debug=on)
+
     select ?sensor ?maxTimestamp ?sensorId ?lat ?long ?lastCheck where {
-        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
-        ?sensor <uri://opensheffield.org/properties#maxTimestamp> ?maxTimestamp .
-        ?sensor <uri://opensheffield.org/properties#sensorId> ?sensorId .
-        ?sensor <uri://opensheffield.org/properties#sensorPlatform> "scc_air_quality" .
-        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?long .
-        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
-        ?sensor <uri://opensheffield.org/properties#lastCheck> ?lastCheck .
+      ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
+      ?sensor <uri://opensheffield.org/properties#maxTimestamp> ?maxTimestamp .
+      ?sensor <uri://opensheffield.org/properties#sensorId> ?sensorId .
+      ?sensor <http://purl.oclc.org/NET/ssnx/ssn#onPlatform> "scc_air_quality" .
+      ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?long .
+      ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+      ?sensor <uri://opensheffield.org/properties#lastCheck> ?lastCheck .
     }
     ORDER BY DESC(?sensor)
+
 
     select ?sensor ?measures where {
       ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> ?measures .
