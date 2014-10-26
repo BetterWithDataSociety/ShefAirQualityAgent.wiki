@@ -30,7 +30,7 @@ Welcome to the ShefAirQualityAgent wiki!
 
 ## List all scc sensors, id, and highest timestamp
 
-[Sensors and what they measure] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fmeasures+%3Fmeasuredesc+where+%7B%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Fmeasures+.%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++%3Fmeasures+%3Chttp%3A%2F%2Fpurl.org%2Fmetadata%2Fdublin_core%23Title%3E+%3Fmeasuredesc%0D%0A%7D%0D%0Aorder+by+DESC%28%3Fsensor%29+DESC%28%3Fmeasures%29&format=text%2Fhtml&timeout=0&debug=on)
+[Sensors and what they measure] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fmeasures+where+%7B%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Fmeasures+.%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A%7D%0D%0Aorder+by+DESC%28%3Fsensor%29+DESC%28%3Fmeasures%29&format=text%2Fhtml&timeout=0&debug=on)
 
     select ?sensor ?maxTimestamp ?sensorId ?lat ?long ?lastCheck where {
         ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
