@@ -10,3 +10,5 @@
     make install
     cp debian/init.d /etc/init.d/virtuoso
     chmod ugo+rx /etc/init.d/virtuoso
+
+After this, service virtuoso start should get the server started initially, then test by connecting on http://localhost:8890/sparql
