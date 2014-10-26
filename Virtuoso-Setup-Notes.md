@@ -12,3 +12,8 @@
     chmod ugo+rx /etc/init.d/virtuoso
 
 After this, service virtuoso start should get the server started initially, then test by connecting on http://localhost:8890/sparql
+
+See notes at
+http://answers.semanticweb.com/questions/3800/transforming-sparql-query-result
+
+For how to enable XSLT to transform query results - Important for direct piping into google charts.
