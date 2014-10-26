@@ -1,0 +1,12 @@
+apt-get install dpkg-dev build-essential autoconf automake bison build-essential checkinstall flex 
+apt-get install gawk gperf libiodbc2 libiodbc2-dev libssl-dev libtool python-dev 
+apt-get install odbcinst1debian2
+apt-get install unixodbc
+git clone https://github.com/openlink/virtuoso-opensource.git
+cd virtuoso-opensource/
+./autogen.sh 
+./configure --with-layout=debian
+make
+make install
+cp debian/init.d /etc/init.d/virtuoso
+chmod ugo+rx /etc/init.d/virtuoso
