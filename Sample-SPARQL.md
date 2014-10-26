@@ -43,10 +43,9 @@ Welcome to the ShefAirQualityAgent wiki!
     }
     ORDER BY DESC(?sensor)
 
-    select ?sensor ?measures ?measuredesc where {
+    select ?sensor ?measures where {
       ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> ?measures .
-      ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
-      ?measures <http://purl.org/metadata/dublin_core#Title> ?measuredesc
+      ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>
     }
     order by DESC(?sensor) DESC(?measures)
 
