@@ -46,12 +46,12 @@ Welcome to the ShefAirQualityAgent wiki!
 
 # How many observations for each sensor, and with what min/max timestamps
 
-select ?sensor (count(?observation) as ?totalObservations) (min(?endTime) as ?minEndTime) ( max(?endTime) as ?maxEndTime ) where {
-    ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>.
-    ?observation <uri://opensheffield.org/properties#sensor> ?sensor.
-    ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?endTime 
-}
-GROUP BY (?sensor)
+    select ?sensor (count(?observation) as ?totalObservations) (min(?endTime) as ?minEndTime) ( max(?endTime) as ?maxEndTime ) where {
+        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>.
+        ?observation <uri://opensheffield.org/properties#sensor> ?sensor.
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?endTime 
+    }
+    GROUP BY (?sensor)
 
 
 A really neat page at https://code.google.com/p/void-impl/wiki/SPARQLQueriesForStatistics lists some cool SPARQL statistics
