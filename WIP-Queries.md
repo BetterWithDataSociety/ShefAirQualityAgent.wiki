@@ -18,34 +18,15 @@ For a given sensor, group by hour, ready to plot measurements as 24 lines with d
 
 
 
-    select ?day, ?hour, avg(?observationValue),?0,?1 where {
-      graph ?g {
-        ?s <uri://opensheffield.org/properties#sensor>     <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
-        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
-        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
-        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
-        BIND (bif:subseq( str( ?observationTime ),0,13) AS ?day) .
-        BIND (bif:subseq( str( ?observationTime ),13,15) AS ?hour) .
-        BIND (IF ( ?hour=0, ?observationValue , 0 ) AS ?0 ) .
-        BIND (IF ( ?hour=1, ?observationValue , 0 ) AS ?1 ) .
-      }
-    }
-    GROUP BY ?day
-    ORDER BY ?day
-    LIMIT 100
-
-
-
-
-    select ?day, avg(?observationValue),
+select ?day, avg(?observationValue), min(?hour), 
        max(?0), max(?1), max(?2), max(?3), max(?4), max(?5), max(?6), max(?7), max(?8), max(?9), max(?10), max(?11), max(?12) where {
       graph ?g {
         ?s <uri://opensheffield.org/properties#sensor>     <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
         ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
         ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
         ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
-        BIND (bif:subseq( str( ?observationTime ),0,13) AS ?day) .
-        BIND (bif:subseq( str( ?observationTime ),13,15) AS ?hour) .
+        BIND (bif:subseq( str( ?observationTime ),0,11) AS ?day) .
+        BIND (bif:subseq( str( ?observationTime ),11,13) AS ?hour) .
         BIND (IF ( ?hour="00", ?observationValue , 0 ) AS ?0 ) .
         BIND (IF ( ?hour="01", ?observationValue , 0 ) AS ?1 ) .
         BIND (IF ( ?hour="02", ?observationValue , 0 ) AS ?2 ) .
@@ -65,5 +46,4 @@ For a given sensor, group by hour, ready to plot measurements as 24 lines with d
     GROUP BY ?day
     ORDER BY ?day
     LIMIT 100
-
 
