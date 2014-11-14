@@ -18,7 +18,7 @@ For a given sensor, group by hour, ready to plot measurements as 24 lines with d
 
 
 
-select ?day, avg(?observationValue), min(?hour), 
+    select ?day, avg(?observationValue), min(?hour), 
        max(?0), max(?1), max(?2), max(?3), max(?4), max(?5), max(?6), max(?7), max(?8), max(?9), max(?10), max(?11), max(?12) where {
       graph ?g {
         ?s <uri://opensheffield.org/properties#sensor>     <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
