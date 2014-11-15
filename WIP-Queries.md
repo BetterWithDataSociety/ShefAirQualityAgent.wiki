@@ -59,3 +59,20 @@ For a given sensor, group by hour, ready to plot measurements as 24 lines with d
     ORDER BY ?day
     LIMIT 100
 
+# XYZ - Date,Hour,Avg(Reading)  Observations between 2 dates suitable for gnuplot input
+
+    select max(?day), max(?hour), avg(?observationValue)
+    where {
+      graph ?g {
+        ?s <uri://opensheffield.org/properties#sensor>         <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        BIND (bif:subseq( str( ?observationTime ),0,11) AS ?day) .
+        BIND (bif:subseq( str( ?observationTime ),11,13) AS ?hour) .
+        BIND (bif:subseq( str( ?observationTime ),0,13) AS ?dayhour) .
+      }
+    }
+    GROUP BY ?dayhour
+    ORDER BY ?dayhour
+    LIMIT 100
