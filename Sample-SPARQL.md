@@ -94,6 +94,30 @@ As above, but with min, max and avg values
     ORDER BY ?dayhour
     LIMIT 10000
 
+# All  N02 readings for all sensors over a given time period
+
+averaged to a measurement per hour (With min and max for error bars)
+
+    select ?sensor, max(?day), max(?hour), avg(?observationValue), max(?observationValue), min(observationValue)
+    where {
+      graph ?g {
+        ?s <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> <http://dbpedia.org/resource/NO2>     .
+        BIND (bif:subseq( str( ?observationTime ),0,11) AS ?day) .
+        BIND (bif:subseq( str( ?observationTime ),11,13) AS ?hour) .
+        BIND (bif:subseq( str( ?observationTime ),0,13) AS ?dayhour) .
+        FILTER ( xsd:date(?observationTime) > xsd:date("2014-10-13") && xsd:date(?observationTime) <=    xsd:date("2014-11-13") )  
+      }
+    }
+    GROUP BY ?sensor ?dayhour
+    ORDER BY ?dayhour ?sensor
+
+
+
+
 
 A really neat page at https://code.google.com/p/void-impl/wiki/SPARQLQueriesForStatistics lists some cool SPARQL statistics
 
