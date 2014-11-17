@@ -98,7 +98,9 @@ As above, but with min, max and avg values
 
 averaged to a measurement per hour (With min and max for error bars)
 
-    select ?sensor, max(?day), max(?hour), avg(?observationValue), max(?observationValue), min(observationValue)
+[Run this query] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor%2C+max%28%3Fday%29%2C+max%28%3Fhour%29%2C+avg%28%3FobservationValue%29%2C+max%28%3FobservationValue%29%2C+min%28%3FobservationValue%29%0D%0Awhere+%7B%0D%0A++graph+%3Fg+%7B%0D%0A++++%3Fs+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensor%3E+%3Fsensor+.%0D%0A++++%3Fs+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23ObservationValue%3E+.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23endTime%3E+%3FobservationTime.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23hasValue%3E+%3FobservationValue+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Chttp%3A%2F%2Fdbpedia.org%2Fresource%2FNO2%3E+++++.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C11%29+AS+%3Fday%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C11%2C13%29+AS+%3Fhour%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C13%29+AS+%3Fdayhour%29+.%0D%0A++++FILTER+%28+xsd%3Adate%28%3FobservationTime%29+%3E+xsd%3Adate%28%222014-10-13%22%29+%26%26+xsd%3Adate%28%3FobservationTime%29+%3C%3D++++xsd%3Adate%28%222014-11-13%22%29+%29++%0D%0A++%7D%0D%0A%7D%0D%0AGROUP+BY+%3Fsensor+%3Fdayhour%0D%0AORDER+BY+%3Fdayhour+%3Fsensor&format=text%2Fhtml&timeout=0&debug=on)
+
+    select ?sensor, max(?day), max(?hour), avg(?observationValue), max(?observationValue), min(?observationValue)
     where {
       graph ?g {
         ?s <uri://opensheffield.org/properties#sensor> ?sensor .
