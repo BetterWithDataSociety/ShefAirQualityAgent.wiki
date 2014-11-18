@@ -135,6 +135,22 @@ averaged to a measurement per hour (With min and max for error bars)
     ORDER BY ?day ?sensor
 
 
+# Annual Mean
+    select ?sensor, ?year, avg(?observationValue), max(?observationValue), min(?observationValue)
+    where {
+      graph ?g {
+        ?s <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> <http://dbpedia.org/resource/NO2> .
+        BIND (bif:subseq( str( ?observationTime ),0,4) AS ?year) .
+      }
+    }
+    GROUP BY ?sensor ?year
+    ORDER BY ?year ?sensor
+
+
 
 
 A really neat page at https://code.google.com/p/void-impl/wiki/SPARQLQueriesForStatistics lists some cool SPARQL statistics
