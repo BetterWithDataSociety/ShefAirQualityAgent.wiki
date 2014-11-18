@@ -136,6 +136,9 @@ averaged to a measurement per hour (With min and max for error bars)
 
 
 # Annual Mean - All sensors measuring NO2
+
+[Run this query] (https://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor%2C+%3Fyear%2C+avg%28%3FobservationValue%29%2C+max%28%3FobservationValue%29%2C+min%28%3FobservationValue%29%0D%0Awhere+%7B%0D%0A++graph+%3Fg+%7B%0D%0A++++%3Fs+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensor%3E+%3Fsensor+.%0D%0A++++%3Fs+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23ObservationValue%3E+.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23endTime%3E+%3FobservationTime.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23hasValue%3E+%3FobservationValue+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Chttp%3A%2F%2Fdbpedia.org%2Fresource%2FNO2%3E+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C4%29+AS+%3Fyear%29+.%0D%0A++++FILTER+%28+%3FobservationValue+%3E+0+%29%0D%0A++%7D%0D%0A%7D%0D%0AGROUP+BY+%3Fsensor+%3Fyear%0D%0AORDER+BY+%3Fyear+%3Fsensor&format=text%2Fhtml&timeout=0&debug=on)
+
     select ?sensor, ?year, avg(?observationValue), max(?observationValue), min(?observationValue)
     where {
       graph ?g {
