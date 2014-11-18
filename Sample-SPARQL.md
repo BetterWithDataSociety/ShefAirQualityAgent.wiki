@@ -135,7 +135,7 @@ averaged to a measurement per hour (With min and max for error bars)
     ORDER BY ?day ?sensor
 
 
-# Annual Mean
+# Annual Mean - All sensors measuring NO2
     select ?sensor, ?year, avg(?observationValue), max(?observationValue), min(?observationValue)
     where {
       graph ?g {
@@ -145,10 +145,12 @@ averaged to a measurement per hour (With min and max for error bars)
         ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
         ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> <http://dbpedia.org/resource/NO2> .
         BIND (bif:subseq( str( ?observationTime ),0,4) AS ?year) .
+        FILTER ( ?observationValue > 0 )
       }
     }
     GROUP BY ?sensor ?year
     ORDER BY ?year ?sensor
+
 
 
 
