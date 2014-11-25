@@ -78,3 +78,21 @@ For a given sensor, group by hour, ready to plot measurements as 24 lines with d
     GROUP BY ?dayhour
     ORDER BY ?dayhour
     LIMIT 100
+
+
+## Annual averages PM2.5
+
+    select ?sensor, ?year, avg(?observationValue), max(?observationValue), min(?observationValue)
+    where {
+      graph ?g {
+        ?s <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> <http://dbpedia.org/resource/Particulates> .
+        BIND (bif:subseq( str( ?observationTime ),0,4) AS ?year) .
+        FILTER ( ?observationValue > 0 )
+      }
+    }
+    GROUP BY ?sensor ?year
+    ORDER BY ?year ?sensor
