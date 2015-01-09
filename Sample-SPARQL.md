@@ -232,3 +232,13 @@ table: property vs. total number of distinct objects in triples using the proper
     }
     GROUP BY ?sensor ?dayhour
     ORDER BY ?dayhour ?sensor
+
+# Sensors and the highest timestamp
+
+    select ?sensor, max(?timestamp)
+    where {
+        ?s <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
+    }
+    GROUP BY ?sensor
