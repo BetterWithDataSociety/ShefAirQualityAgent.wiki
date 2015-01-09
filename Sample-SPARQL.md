@@ -242,3 +242,24 @@ table: property vs. total number of distinct objects in triples using the proper
         ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
     }
     GROUP BY ?sensor
+
+# Report the latest readings for all sensors
+
+N.B. II :I'm worried about the speed of this query - it probably needs rewriting to be more optimal.
+
+    select ?sensor, ?timestamp, ?observationValue
+    where {
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
+        ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
+
+        {
+            select (max(?r) AS ?observation)
+            where {
+                ?r a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+                ?r <uri://opensheffield.org/properties#sensor> ?sensor .
+            }
+            GROUP BY ?sensor
+        }
+    }
+
