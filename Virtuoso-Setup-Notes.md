@@ -17,3 +17,11 @@ See notes at
 http://answers.semanticweb.com/questions/3800/transforming-sparql-query-result - basically edit /var/lib/virtuoso/db/virtuoso.ini and uncomment the line relating to XSLT
 
 For how to enable XSLT to transform query results - Important for direct piping into google charts.
+
+Neato CORS trick when fronting /sparql with apache httpd
+
+    <LocationMatch "/sparql">
+      ProxyPass http://localhost:8890/sparql
+      ProxyPassReverse http://localhost:8890/sparql
+      Header add "Access-Control-Allow-Origin" "*"
+    </LocationMatch>
