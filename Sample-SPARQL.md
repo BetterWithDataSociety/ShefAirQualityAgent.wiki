@@ -286,8 +286,8 @@ N.B. II :I'm worried about the speed of this query - it probably needs rewriting
 
 # Latest NO2 Readings over the city
 
-  select ?sensor, ?lat, ?long, ?timestamp, ?observationValue
-  where {
+    select ?sensor, ?lat, ?long, ?timestamp, ?observationValue
+    where {
       ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
       ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
       ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
