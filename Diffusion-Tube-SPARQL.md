@@ -42,5 +42,5 @@
       ?s <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?lon .
       ?measurement <uri://opensheffield.org/properties#sensor> ?s .
       ?measurement <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?value .
-      ?measurement <http://purl.oclc.org/NET/ssnx/ssn#endTime> "" .
+      ?measurement <http://purl.oclc.org/NET/ssnx/ssn#endTime> "2013-12-31T23:59Z" .
     }
