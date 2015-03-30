@@ -21,3 +21,12 @@
     ?s ?p ?o
     }
     order by ?s
+
+## 
+    select ?date ?value
+    where {
+      ?s <uri://opensheffield.org/properties#sensor> <uri://opensheffield.org/datagrid/sensors/diffusionNetwork/91ECC801-0B2D-434B-A36D-FF224AC053C5> .
+      ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?date .
+      ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?value .
+    }
+    order by ?s
