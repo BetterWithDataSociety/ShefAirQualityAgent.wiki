@@ -31,3 +31,16 @@
       ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?value .
     }
     order by ?s
+
+## All diffusion tube measurements in 2013 : name, loc and value
+
+    select ?label ?lat ?lon ?value
+    where {
+      ?s a <uri://opensheffield.org/types#diffusionTube> .
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?label .
+      ?s <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+      ?s <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?lon .
+      ?measurement <uri://opensheffield.org/properties#sensor> ?s .
+      ?measurement <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?value .
+      ?measurement <http://purl.oclc.org/NET/ssnx/ssn#endTime> "" .
+    }
