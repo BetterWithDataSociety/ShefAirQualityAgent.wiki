@@ -12,18 +12,18 @@ http://education.data.gov.uk/sparql/education/query.html
 
 # List all schools
 
-select ?schoolUri
-where {
-  ?schoolUri a <http://education.data.gov.uk/def/school/School>
-}
+    select ?schoolUri
+    where {
+      ?schoolUri a <http://education.data.gov.uk/def/school/School>
+    }
 
 
-select ?schoolUri ?name ?lat ?lon
-where {
-  ?schoolUri a <http://education.data.gov.uk/def/school/School> .
-  ?schoolUri <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
-  ?schoolUri <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?lon .  
-  ?schoolUri <http://education.data.gov.uk/def/school/districtAdministrative> <http://statistics.data.gov.uk/id/local-authority-district/00CG> .
-  ?schoolUrl <http://www.w3.org/2000/01/rdf-schema#label> ?name .
-}
+    select ?schoolUri ?name ?lat ?lon
+    where {
+      ?schoolUri a <http://education.data.gov.uk/def/school/School> .
+      ?schoolUri <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+      ?schoolUri <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?lon .  
+     ?schoolUri <http://education.data.gov.uk/def/school/districtAdministrative>     <http://statistics.data.gov.uk/id/local-authority-district/00CG> .
+      ?schoolUrl <http://www.w3.org/2000/01/rdf-schema#label> ?name .
+    }
 
