@@ -22,7 +22,8 @@
     }
     order by ?s
 
-## 
+## All measurements for a specific tube location
+
     select ?date ?value
     where {
       ?s <uri://opensheffield.org/properties#sensor> <uri://opensheffield.org/datagrid/sensors/diffusionNetwork/91ECC801-0B2D-434B-A36D-FF224AC053C5> .
