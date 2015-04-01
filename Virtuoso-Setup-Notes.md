@@ -25,3 +25,15 @@ Neato CORS trick when fronting /sparql with apache httpd
       ProxyPassReverse http://localhost:8890/sparql
       Header add "Access-Control-Allow-Origin" "*"
     </LocationMatch>
+
+
+## AWS EBS mount
+    fdisk -l
+    mkfs -t ext4 /dev/xvdb
+    fdisk -l
+    mkdir /bwddata
+    vi /etc/fstab
+    # Add       /dev/xvdb       /bwddata   auto    defaults,nobootwait     0       0
+    mount -a
+    df
+    history 
