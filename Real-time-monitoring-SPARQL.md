@@ -6,3 +6,12 @@ Actually this is all sensing devices minus diffusionTubes, really we need to ass
       ?s a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>
       FILTER(NOT EXISTS { ?s a <uri://opensheffield.org/types#diffusionTube> } )
     }
+
+# Add in lat and lon
+
+    select ?s ?lat ?lon where {
+      ?s a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
+      ?s <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+      ?s <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?lon .
+      FILTER(NOT EXISTS { ?s a <uri://opensheffield.org/types#diffusionTube> } )
+    }
