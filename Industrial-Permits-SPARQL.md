@@ -15,3 +15,12 @@
     }
     order by ?s
 
+# All props of petrol stations
+
+select ?s ?p ?o
+where { 
+  ?s a <uri://opensheffield.org/types#industrialPermit> .
+  ?s <uri://opensheffield.org/properties#permitType> "petrol-station" .
+  ?s ?p ?o
+}
+order by ?s
