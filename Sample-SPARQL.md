@@ -327,3 +327,11 @@ As above but only use readings from 2015
           GROUP BY ?sensor
       }
     }
+
+# Sensors where sensorId contains '.ic'
+
+    select ?sensor ?sensorId where {
+        ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
+        ?sensor <uri://opensheffield.org/properties#sensorId> ?sensorId .
+        FILTER contains ( ?sensorId, '.ic' ) 
+    }
