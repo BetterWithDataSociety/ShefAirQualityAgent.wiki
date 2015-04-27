@@ -352,3 +352,13 @@ As above but only use readings from 2015
         ?sensor a <uri://opensheffield.org/types#realtimeMonitoringStation> .
     }
 
+## with date filter
+
+    select ?observation, ?sensor, ?timestamp, ?observationValue
+    where {
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
+        ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?sensor a <uri://opensheffield.org/types#realtimeMonitoringStation> .
+        FILTER ( xsd:dateTime(?timestamp) > xsd:dateTime('2015-01-01 00:00:00') )
+    }
