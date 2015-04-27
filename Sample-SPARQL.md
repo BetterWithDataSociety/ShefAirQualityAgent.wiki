@@ -335,3 +335,9 @@ As above but only use readings from 2015
         ?sensor <uri://opensheffield.org/properties#sensorId> ?sensorId .
         FILTER contains ( ?sensorId, '.ic' ) 
     }
+
+# Real time sensors
+
+    select ?sensor where {
+        ?sensor a <uri://opensheffield.org/types#realtimeMonitoringStation> .
+    }
