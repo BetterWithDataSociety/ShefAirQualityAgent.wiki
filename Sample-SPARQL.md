@@ -341,3 +341,14 @@ As above but only use readings from 2015
     select ?sensor where {
         ?sensor a <uri://opensheffield.org/types#realtimeMonitoringStation> .
     }
+
+# All measurements from real time sensors
+
+    select ?observation, ?sensor, ?timestamp, ?observationValue
+    where {
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
+        ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?sensor a <uri://opensheffield.org/types#realtimeMonitoringStation> .
+    }
+
