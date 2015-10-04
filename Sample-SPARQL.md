@@ -12,7 +12,7 @@ Welcome to the ShefAirQualityAgent wiki!
     } LIMIT 1000
 
 ## List all sensors
-[Run this query](http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+where+%7B%0D%0A++++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29&format=text%2Fhtml&timeout=0&debug=on)
+[Run this query](http://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+where+%7B%0D%0A++++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29&format=text%2Fhtml&timeout=0&debug=on)
 
     select ?sensor where {
         ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice>
@@ -20,7 +20,7 @@ Welcome to the ShefAirQualityAgent wiki!
     ORDER BY DESC(?sensor)
 
 ## All properties of all sensors
-[Run This Query] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fp+%3Fo+where+%7B%0D%0A++++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++++%3Fsensor+%3Fp+%3Fo%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29+DESC%28%3Fp%29&format=text%2Fhtml&timeout=0&debug=on)
+[Run This Query] (http://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fp+%3Fo+where+%7B%0D%0A++++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++++%3Fsensor+%3Fp+%3Fo%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29+DESC%28%3Fp%29&format=text%2Fhtml&timeout=0&debug=on)
 
     select ?sensor ?p ?o where {
         ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
@@ -30,9 +30,9 @@ Welcome to the ShefAirQualityAgent wiki!
 
 ## List all scc sensors, id, and highest timestamp
 
-[Sensors and what they measure] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fmeasures+where+%7B%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Fmeasures+.%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A%7D%0D%0Aorder+by+DESC%28%3Fsensor%29+DESC%28%3Fmeasures%29&format=text%2Fhtml&timeout=0&debug=on)
+[Sensors and what they measure] (http://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3Fmeasures+where+%7B%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Fmeasures+.%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A%7D%0D%0Aorder+by+DESC%28%3Fsensor%29+DESC%28%3Fmeasures%29&format=text%2Fhtml&timeout=0&debug=on)
 
-[Sensors, what they measure and location](http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3FmaxTimestamp+%3FsensorId+%3Flat+%3Flong+%3FlastCheck+where+%7B%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensorId%3E+%3FsensorId+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23onPlatform%3E+%22scc_air_quality%22+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23long%3E+%3Flong+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23lat%3E+%3Flat+.%0D%0A++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23lastCheck%3E+%3FlastCheck+.%0D%0A++OPTIONAL+%7B+%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23maxTimestamp%3E+%3FmaxTimestamp+%7D+.%0D%0A%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29&format=text%2Fhtml&timeout=0&debug=on)
+[Sensors, what they measure and location](http://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor+%3FmaxTimestamp+%3FsensorId+%3Flat+%3Flong+%3FlastCheck+where+%7B%0D%0A++%3Fsensor+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23SensingDevice%3E+.%0D%0A++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensorId%3E+%3FsensorId+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23onPlatform%3E+%22scc_air_quality%22+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23long%3E+%3Flong+.%0D%0A++%3Fsensor+%3Chttp%3A%2F%2Fwww.w3.org%2F2003%2F01%2Fgeo%2Fwgs84_pos%23lat%3E+%3Flat+.%0D%0A++%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23lastCheck%3E+%3FlastCheck+.%0D%0A++OPTIONAL+%7B+%3Fsensor+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23maxTimestamp%3E+%3FmaxTimestamp+%7D+.%0D%0A%0D%0A%7D%0D%0AORDER+BY+DESC%28%3Fsensor%29&format=text%2Fhtml&timeout=0&debug=on)
 
     select ?sensor ?maxTimestamp ?sensorId ?lat ?long ?lastCheck where {
       ?sensor a <http://purl.oclc.org/NET/ssnx/ssn#SensingDevice> .
@@ -97,7 +97,7 @@ As above, but with min, max and avg values
 
 averaged to a measurement per hour (With min and max for error bars)
 
-[Run this query] (http://apps.opendatasheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor%2C+max%28%3Fday%29%2C+max%28%3Fhour%29%2C+avg%28%3FobservationValue%29%2C+max%28%3FobservationValue%29%2C+min%28%3FobservationValue%29%0D%0Awhere+%7B%0D%0A++graph+%3Fg+%7B%0D%0A++++%3Fs+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensor%3E+%3Fsensor+.%0D%0A++++%3Fs+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23ObservationValue%3E+.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23endTime%3E+%3FobservationTime.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23hasValue%3E+%3FobservationValue+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Chttp%3A%2F%2Fdbpedia.org%2Fresource%2FNO2%3E+++++.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C11%29+AS+%3Fday%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C11%2C13%29+AS+%3Fhour%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C13%29+AS+%3Fdayhour%29+.%0D%0A++++FILTER+%28+xsd%3Adate%28%3FobservationTime%29+%3E+xsd%3Adate%28%222014-10-13%22%29+%26%26+xsd%3Adate%28%3FobservationTime%29+%3C%3D++++xsd%3Adate%28%222014-11-13%22%29+%29++%0D%0A++%7D%0D%0A%7D%0D%0AGROUP+BY+%3Fsensor+%3Fdayhour%0D%0AORDER+BY+%3Fdayhour+%3Fsensor&format=text%2Fhtml&timeout=0&debug=on)
+[Run this query] (http://apps.opensheffield.org/sparql?default-graph-uri=&query=select+%3Fsensor%2C+max%28%3Fday%29%2C+max%28%3Fhour%29%2C+avg%28%3FobservationValue%29%2C+max%28%3FobservationValue%29%2C+min%28%3FobservationValue%29%0D%0Awhere+%7B%0D%0A++graph+%3Fg+%7B%0D%0A++++%3Fs+%3Curi%3A%2F%2Fopensheffield.org%2Fproperties%23sensor%3E+%3Fsensor+.%0D%0A++++%3Fs+a+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23ObservationValue%3E+.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23endTime%3E+%3FobservationTime.%0D%0A++++%3Fs+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23hasValue%3E+%3FobservationValue+.%0D%0A++++%3Fsensor+%3Chttp%3A%2F%2Fpurl.oclc.org%2FNET%2Fssnx%2Fssn%23MeasurementProperty%3E+%3Chttp%3A%2F%2Fdbpedia.org%2Fresource%2FNO2%3E+++++.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C11%29+AS+%3Fday%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C11%2C13%29+AS+%3Fhour%29+.%0D%0A++++BIND+%28bif%3Asubseq%28+str%28+%3FobservationTime+%29%2C0%2C13%29+AS+%3Fdayhour%29+.%0D%0A++++FILTER+%28+xsd%3Adate%28%3FobservationTime%29+%3E+xsd%3Adate%28%222014-10-13%22%29+%26%26+xsd%3Adate%28%3FobservationTime%29+%3C%3D++++xsd%3Adate%28%222014-11-13%22%29+%29++%0D%0A++%7D%0D%0A%7D%0D%0AGROUP+BY+%3Fsensor+%3Fdayhour%0D%0AORDER+BY+%3Fdayhour+%3Fsensor&format=text%2Fhtml&timeout=0&debug=on)
 
     select ?sensor, max(?day), max(?hour), avg(?observationValue), max(?observationValue), min(?observationValue)
     where {
