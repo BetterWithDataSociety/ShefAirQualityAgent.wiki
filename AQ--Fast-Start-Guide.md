@@ -97,46 +97,46 @@ You can query the data directly :
 
 Head over to http://apps.opendatasheffield.org/sparql and https://github.com/BetterWithDataSociety/ShefAirQualityAgent/wiki/Sample-SPARQL to select a sample query. For example, if you want to know what the most recent measurement for all sensors is, you might copy the following
 
-select ?sensor, ?measures, ?lat, ?long, ?timestamp, ?observationValue
-where {
-    ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
-    ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
-    ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
-    ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> ?measures .
-    ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?long .
-    ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
-
-    {
-        select (max(?r) AS ?observation)
-        where {
-            ?r a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
-            ?r <uri://opensheffield.org/properties#sensor> ?sensor .
+    select ?sensor, ?measures, ?lat, ?long, ?timestamp, ?observationValue
+    where {
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        ?observation <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?timestamp .
+        ?observation <uri://opensheffield.org/properties#sensor> ?sensor .
+        ?sensor <http://purl.oclc.org/NET/ssnx/ssn#MeasurementProperty> ?measures .
+        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#long> ?long .
+        ?sensor <http://www.w3.org/2003/01/geo/wgs84_pos#lat> ?lat .
+        {
+            select (max(?r) AS ?observation)
+            where {
+                ?r a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+                ?r <uri://opensheffield.org/properties#sensor> ?sensor .
+            }
+            GROUP BY ?sensor
         }
-        GROUP BY ?sensor
     }
-}
+
 This query is quite intensive and will take a few moments to return. It will, however, report on all sensors and all historic data. This query is therefore useful to see which sensors have ceased measurements [and when they last reported].
 
 You can use the dropdown on the bottom of the query page to select different output formats, from HTML to csv/tsv and other representations.
 
 To get actual measurements, you could use a query like this [Substituting the URI of the sensor you wish to collect data for]. This example is obtaining measurements for groundhog1 NO2 sensor between the 13 October and 13th November 2014.
 
-select max(?day), max(?hour), avg(?observationValue)
-where {
-  graph ?g {
-    ?s <uri://opensheffield.org/properties#sensor>     <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
-    ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
-    ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
-    ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
-    BIND (bif:subseq( str( ?observationTime ),0,11) AS ?day) .
-    BIND (bif:subseq( str( ?observationTime ),11,13) AS ?hour) .
-    BIND (bif:subseq( str( ?observationTime ),0,13) AS ?dayhour) .
-    FILTER ( xsd:date(?observationTime) > xsd:date("2014-10-13") && xsd:date(?observationTime) <=  xsd:date("2014-11-13") )  
-  }
-}
-GROUP BY ?dayhour
-ORDER BY ?dayhour
-LIMIT 10000
+    select max(?day), max(?hour), avg(?observationValue)
+    where {
+      graph ?g {
+        ?s <uri://opensheffield.org/properties#sensor>         <uri://opensheffield.org/datagrid/sensors/Groundhog1/LD-Groundhog1_NO2.ic> .
+        ?s a <http://purl.oclc.org/NET/ssnx/ssn#ObservationValue> .
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#endTime> ?observationTime.
+        ?s <http://purl.oclc.org/NET/ssnx/ssn#hasValue> ?observationValue .
+        BIND (bif:subseq( str( ?observationTime ),0,11) AS ?day) .
+        BIND (bif:subseq( str( ?observationTime ),11,13) AS ?hour) .
+        BIND (bif:subseq( str( ?observationTime ),0,13) AS ?dayhour) .
+        FILTER ( xsd:date(?observationTime) > xsd:date("2014-10-13") && xsd:date(?observationTime) <=  xsd:date("2014-11-13") )  
+      }
+    }
+    GROUP BY ?dayhour
+    ORDER BY ?dayhour
+    LIMIT 10000
 
 
 Or download bulk data from data.sheffield.gov.uk using the following URL:
